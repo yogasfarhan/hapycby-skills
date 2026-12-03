@@ -16,7 +16,15 @@ import sys
 from pathlib import Path
 
 KIT = Path(__file__).resolve().parent
-HYPERFRAMES = 'hyperframes@0.8.34'
+HYPERFRAMES = 'hyperframes@0.10.10'
+# Versi kita (hapycby): 0.8.34 gagal diam-diam di VM ini, 0.10.10 yang jalan.
+# Dua env default di bawah membuat render jalan tanpa setting manual:
+# - /tmp di VM ini hanya tmpfs 512 MB dan HyperFrames menolak render di sana,
+#   jadi TMPDIR diarahkan ke .hf-tmp di root repo (disk home, 111 GB bebas).
+# - HyperFrames 0.10 menolak cache di bawah direktori group-writable, dan
+#   /home di VM ini group-writable, jadi cache browser disimpan di /opt.
+#   /opt itu ephemeral: setelah VM diganti, jalankan sekali
+#   `hyperframes browser ensure` (atau render pertama akan gagal soal browser).
 W, H, FPS = 1080, 1920, 30
 SAFE_TOP, SAFE_BOTTOM, SAFE_SIDE = 220, 1500, 100      # Instagram covers the top ~220 px and the bottom ~420 px
 
@@ -77,8 +85,26 @@ def prepare(template, spec, dur, work, three=False):
             link(t / 'examples' / 'jsm' / rel, work / 'vendor' / 'three' / 'addons' / rel)
 
 
+def _render_env():
+    env = dict(os.environ)
+    tmp = env.get('TMPDIR') or str(KIT.parent / '.hf-tmp')
+    try:
+        Path(tmp).mkdir(parents=True, exist_ok=True)
+        env['TMPDIR'] = tmp
+    except OSError:
+        pass
+    cache = env.get('HYPERFRAMES_CACHE_DIR') or '/opt/hyperframes-cache'
+    try:
+        Path(cache).mkdir(parents=True, exist_ok=True)
+        env['HYPERFRAMES_CACHE_DIR'] = cache
+    except OSError:
+        pass
+    return env
+
+
 def hyperframes(*args):
-    return subprocess.run(['npx', '--yes', HYPERFRAMES, *map(str, args)], capture_output=True, text=True)
+    return subprocess.run(['npx', '--yes', HYPERFRAMES, *map(str, args)],
+                          capture_output=True, text=True, env=_render_env())
 
 
 def render(work, out):

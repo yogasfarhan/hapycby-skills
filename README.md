@@ -81,3 +81,9 @@ Skill cepat (`graph`, `minimalistic-graphics`, `map-route`, `breakdown`, `dan-ko
 - Skill animasi dan `kit/` oleh [Artem Novitckii](https://novitckii.com), lisensi MIT. Lihat `LICENSE`.
 - Skill hapycby oleh Yogas Mohammad Farhan (hapycby), lisensi MIT.
 - Kredit teknologi: [HyperFrames](https://github.com/heygen-com/hyperframes) (render), [three.js](https://threejs.org) (3D), [GSAP](https://gsap.com) (animasi 2D), [Playwright](https://playwright.dev) (headless Chrome). Voice gratis dari [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) dan word timings dari [Parakeet](https://github.com/k2-fsa/sherpa-onnx).
+
+## Catatan (versi hapycby)
+
+- `kit/anim.py` memakai HyperFrames **0.10.10** (bukan 0.8.34 bawaan upstream yang gagal di VM ini), dan otomatis mengarahkan temp render ke `.hf-tmp` di root repo plus cache browser ke `/opt/hyperframes-cache`.
+- Simpan file spec di dalam repo atau home, **bukan di `/tmp`** (di VM ini `/tmp` hanya tmpfs 512 MB dan HyperFrames menolak render di sana).
+- Cache browser di `/opt` hilang bila VM diganti; sesudah itu jalankan sekali `hyperframes browser ensure` sebelum render pertama.
