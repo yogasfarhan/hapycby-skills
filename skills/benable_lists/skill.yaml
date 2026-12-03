@@ -1,0 +1,21 @@
+name: benable_lists
+title: Benable List Production
+description: Build Benable affiliate lists whose items show the real product photo, and report a list complete only after every fetched image is verified.
+category: Business
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - ~/MEMORY.md
+  - ~/dreams/alignment/derived/ALIGNMENT_SYNTHESIS.md
+  - load_evidence chunk 1 handoff 2026-11-22 (Benable 5 lists, 31 products, 2026-11-22 01:17, 0 of 5 Optimized)
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Within 14 days, Benable list work shows no list built past its first item before its fetched photo is checked, no list reported complete while any item shows a generic or placeholder image, and no list described as Optimized unless Benable shows the badge.
+    window_days: 14
+  needs_review: false
+  rationale: 'On 2026-11-22 at 01:17 five new Shopee-sourced Benable lists were built with 31 products and links verified working, yet Benable fetched a generic Shopee logo, banner or placeholder for all 31 items, so 0 of 5 lists earned the Optimized badge. The failure was discovered only after the whole batch was built, because no image check ran before bulk building. The pilot-first rule in this new skill would have caught the fetch failure on the first item and stopped the remaining 30 from being built from a source Benable cannot picture. The manual photo upload fix is still untested and the user has not decided on it, so the skill qualifies it and requires a one-item test plus user agreement. The managed skill shopee_affiliate_ugc does not cover Benable at all, and it is inside its measurement window until 2026-12-03, so a separate new skill is the correct vehicle rather than an update to it. Other signals were checked and rejected: the memory objective recurring failures and suppressed handoffs are objective-loop prompt matters outside this loop, which never changes system prompts; the single failed sutradarai cron run was followed by successful runs of the same job; the Fastwork order-versus-interest misreport was a single instance the agent already corrected openly; and the media generation failures match quota-driven retries, not a missing instruction.'
+  review_after: 2026-12-06T08:03:07.921644+00:00
+  reviewed_at: 2026-11-22T08:03:07.921644+00:00
+  run_id: sirun_d7af9955dd2f49c7a9f9f41b42591f88

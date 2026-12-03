@@ -1,0 +1,31 @@
+name: google_play_books_manual_entry
+title: Google Play Books Manual Batch Entry
+description: Add many books to Google Play Books Partner Center manually in verified batches, avoiding silent save failures and stale catalog counts.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:assistant-msg-7ab071b9-aaaf-57d9-8886-6ceb491f955a
+  - message:assistant-msg-bba68a02-aa60-5c41-9b96-d52d44cb46a7
+  - message:assistant-msg-3446d25d-a08c-7890-b77b-aea2cb4762df
+  - message:assistant-msg-321f0782-b4ee-d1c3-a28d-50153c9995a2
+  - message:assistant-msg-32103fee-b34a-e51e-6c3d-dd74d48d1076
+  - message:assistant-msg-e8e6e962-c1f7-953f-1698-e5d6f827d47a
+  - message:assistant-msg-1ef08e71-44e8-01cd-d845-e9d15e88a09c
+  - message:assistant-msg-745cbb69-879e-a390-a478-26b27bad999b
+  - message:assistant-msg-dde24390-3861-1626-8256-d806371af238
+  - message:assistant-msg-97979e51-33a5-8212-ef86-cd36394ac8e7
+  - message:assistant-msg-df7fe1b0-fc22-aa3b-3fe2-b607dfcf6df1
+  - message:assistant-msg-f5dbb144-45e4-c7e1-1cd2-7b5493a0534f
+  - message:assistant-msg-ae3005ba-e769-6ee4-ccc9-4cb7797448b8
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Within 14 days, Play Books manual batch work shows no book lost to a silent save failure, no empty genre row added, dates entered through the calendar, progress counted from visible rows, and bulk upload not retried with a fake ISBN when Pengenal is empty.
+    window_days: 14
+  needs_review: false
+  rationale: 'The 2026-12-01 evidence shows a repeatable manual batch method that no existing skill covers. Bulk upload failed twice for two different causes, first a BOM and quote in the CSV header cell and then 107 empty Pengenal values because the matkul books have no ISBN, after which the bulk route was closed definitively. Eleven manual batches then succeeded 10 of 10 each with a final 7 of 7, and the batch notes record the same micro failures recurring across batches: the Tambahkan genre button adds an empty row and fails the save, typed publication dates are rejected so the calendar picker is required, a save can fail silently at book 47 unless each step is saved and verified, closing the upload dialog early triggers Batalkan semua upload, contributor Name can empty after reload, and the catalog counter stays stale so progress must be counted from visible rows. A skill that codifies the bulk decision, the per-step save and verify habit, the calendar date rule and the visible-row count would prevent the next large batch from losing books or miscounting progress. Skill search found no overlapping managed skill, and the two managed skills in their measurement windows do not cover Partner Center entry.'
+  review_after: 2026-12-15T08:06:00.019207+00:00
+  reviewed_at: 2026-12-01T08:06:00.019207+00:00
+  run_id: sirun_f588369a21bf4ec6b3734634ced9be7e

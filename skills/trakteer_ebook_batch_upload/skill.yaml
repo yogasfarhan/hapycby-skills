@@ -1,0 +1,23 @@
+name: trakteer_ebook_batch_upload
+title: Trakteer Ebook Batch Upload
+description: Upload many ebooks to Trakteer in verified batches with Drive External Links, and report Published and On Review counts honestly.
+category: Business
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - ~/MEMORY.md
+  - message:c82faf91-88fc-a3b0-3940-2e3d356275db
+  - message:aa3d5f56-95bb-0ad1-c595-59a3368dc338
+  - message:bb17df5e-c03a-47de-a628-919b519eff38
+  - message:6e4dafc3-c58d-feaf-f0a1-80df9eaf62da
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Within 14 days, Trakteer batch work shows no product created after a failed direct PDF upload is retried repeatedly, no External Link left unverified, no bundle created before its Drive folder ZIP is verified, and Published and On Review counts reported separately.
+    window_days: 14
+  rationale: Trakteer PDF upload as a Downloadable File failed 6 times and the working route was to fill the External Link column with a Drive viewer only link, verified on the first 4 products. Batches 6 to 11 then completed the catalog to 111 products with 41 Published and 70 On Review, counted from the visible product list after each batch. Bundle preparation verified 14 Drive folders with 1 ZIP each and a manifest, with the All In ZIP byte size matching the local file, while bundle product creation was started with External Link and cover but completion was not confirmed in the window, so the bundle part stays qualified as partial. Skill search found no managed skill covering Trakteer upload, and the managed Play Books, Benable and Shopee skills do not cover this store, so a new managed skill is the correct vehicle.
+  needs_review: false
+  review_after: 2026-12-16T08:03:09.190985+00:00
+  reviewed_at: 2026-12-02T08:03:09.190985+00:00
+  run_id: sirun_87a2cd71169a420ebb1dc2b8ab4be580

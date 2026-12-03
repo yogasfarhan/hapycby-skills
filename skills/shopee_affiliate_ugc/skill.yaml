@@ -1,0 +1,22 @@
+name: shopee_affiliate_ugc
+title: Shopee Affiliate UGC Production
+description: Research Shopee Affiliate offers by commission and sales volume, produce UGC videos with exact 150 character descriptions, and get real affiliate links without fabricating them.
+category: Business
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-8d2f8d81
+  - assistant-msg-bbcca33e
+  - assistant-msg-67e31850
+  - message:bd04b52e
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Within 14 days, Shopee Affiliate tasks show no Facebook Reel batch larger than 4, no Reel reported as published on a share notification alone, no Threads post made through the CLI, and no user-sent link used before its redirect target is verified against the intended product.
+    window_days: 14
+  needs_review: false
+  rationale: 'The 2026-11-18 evidence shows a repeatable distribution failure the current skill does not prevent. A 17-Reel Facebook blast in about 16 minutes published and linked only 2, with 15 vanishing silently despite success notifications, while a later session of 4 Reels with about 10 minutes between uploads and verification in the Content Gallery published and linked 4 of 4 and completed the 15-Reel Quest target. The same day, 1 of 18 user-sent links pointed to the wrong Massage Gun product, and Threads posting is required to go through the web, never the CLI. The update adds the batch limit, gallery verification, web-only Threads, Facebook short-link-only attachment, and redirect verification of user-sent links to the managed shopee_affiliate_ugc skill. Job-application, Benable, drama-production and cron-worker signals in the window were checked and rejected for a skill change: they are single-session or platform-specific events with no reusable instruction shape, and skill_search and connector_search found no overlapping managed document to update instead.'
+  review_after: 2026-12-03T07:58:29.215509+00:00
+  reviewed_at: 2026-11-19T07:58:29.215509+00:00
+  run_id: sirun_b4d18760cfa14c1aab25daff3f7600ea
